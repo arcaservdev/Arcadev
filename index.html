@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="ARCAIO SERVICE - Meccanico professionale a Palermo. Riparazioni auto rapide, affidabili e garantite. Prenota ora su WhatsApp! Via Tasca Lanza 24D, 90135 Palermo">
+    <title>ARCAIO SERVICE | Meccanico Auto Palermo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --accent: #22c55e;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)), url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding-top: 80px;
+            padding-bottom: 100px; /* AUMENTATO per evitare sovrapposizioni */
+        }
+
+        @media (max-width: 640px) {
+            .hero-content {
+                padding-top: 70px;
+                padding-bottom: 80px;
+            }
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .service-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 25px 50px -12px rgb(34 197 94);
+        }
+
+        .floating-whatsapp {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .pulse-button {
+            animation: pulse 2.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            70% { box-shadow: 0 0 0 25px rgba(34, 197, 94, 0); }
+        }
+
+        .map-container {
+            height: 320px;
+        }
+        
+        @media (min-width: 768px) {
+            .map-container {
+                height: 460px;
+            }
+        }
+
+        .price-card {
+            transition: all 0.3s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(34 197 94 / 0.3);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-black/95 backdrop-blur-lg fixed w-full z-50 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-green-500 rounded-2xl flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-wrench text-2xl text-white"></i>
+                </div>
+                <div>
+                    <span class="logo-font text-2xl font-semibold tracking-tighter text-green-400">ARCAIO</span>
+                    <span class="logo-font text-2xl font-semibold tracking-tighter">SERVICE</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#servizi" class="hover:text-green-400 transition">Servizi</a>
+                <a href="#perche-noi" class="hover:text-green-400 transition">Perché noi</a>
+                <a href="#prezzi" class="hover:text-green-400 transition">Prezzi</a>
+                <a href="#dove-siamo" class="hover:text-green-400 transition">Dove siamo</a>
+                <a href="#gallery" class="hover:text-green-400 transition">Galleria</a>
+                <a href="#testimonianze" class="hover:text-green-400 transition">Recensioni</a>
+            </div>
+
+            <a href="https://wa.me/393285891138?text=Ciao%20ARCAIO%20SERVICE%2C%20vorrei%20prenotare%20un%20appuntamento%20presso%20la%20vostra%20officina%20a%20Palermo!" 
+               onclick="openWhatsApp(event)"
+               class="hidden md:flex items-center gap-2 bg-green-500 hover:bg-green-600 px-6 py-3 rounded-2xl font-semibold transition-all active:scale-95 text-sm">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Prenota ora</span>
+            </a>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden text-3xl p-2 -mr-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800 py-5">
+            <div class="flex flex-col gap-5 px-6 text-lg font-medium">
+                <a href="#servizi" onclick="toggleMobileMenu()" class="py-3">Servizi</a>
+                <a href="#perche-noi" onclick="toggleMobileMenu()" class="py-3">Perché noi</a>
+                <a href="#prezzi" onclick="toggleMobileMenu()" class="py-3">Prezzi</a>
+                <a href="#dove-siamo" onclick="toggleMobileMenu()" class="py-3">Dove siamo</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-3">Galleria</a>
+                <a href="#testimonianze" onclick="toggleMobileMenu()" class="py-3">Recensioni</a>
+                <a href="https://wa.me/393285891138?text=Ciao%20ARCAIO%20SERVICE%2C%20vorrei%20prenotare%20un%20appuntamento%20presso%20la%20vostra%20officina%20a%20Palermo!" 
+                   onclick="openWhatsApp(event);toggleMobileMenu()" 
+                   class="bg-green-500 text-center py-5 rounded-3xl font-bold text-xl mt-3">📲 Prenota su WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO CON PARTICLE + BADGE ARROTONDATO MIGLIORATO -->
+    <section class="hero-bg min-h-[92vh] flex items-center relative">
+        <canvas id="particleCanvas" class="absolute inset-0 pointer-events-none"></canvas>
+
+        <div class="hero-content max-w-4xl mx-auto px-6 text-center w-full">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-3xl text-xs mb-6 border border-green-400/30">
+                <div class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></div>
+                <span class="font-medium">Aperti Lun-Sab • Pronto intervento 24/7</span>
+            </div>
+            
+            <h1 class="text-5xl sm:text-6xl font-bold logo-font tracking-tighter leading-none mb-6">
+                LA TUA AUTO<br>IN MANI SICURE
+            </h1>
+            <p class="text-xl sm:text-2xl text-green-300 font-light max-w-xl mx-auto mb-10">
+                Officina meccanica professionale a Palermo<br>
+                <span class="text-white font-medium">Via Tasca Lanza 24D, 90135</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a onclick="openWhatsApp(event)" 
+                   href="https://wa.me/393285891138?text=Ciao%20ARCAIO%20SERVICE%2C%20ho%20bisogno%20di%20una%20riparazione%20urgente%20per%20la%20mia%20auto!"
+                   class="pulse-button w-full max-w-[280px] bg-green-500 hover:bg-green-600 text-white font-bold text-xl py-6 rounded-3xl flex items-center justify-center gap-4 shadow-2xl shadow-green-500/50 transition-all active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <div class="text-left leading-none">
+                        <div>PRENOTA ORA</div>
+                        <div class="text-xs opacity-90">+39 328 589 1138</div>
+                    </div>
+                </a>
+                
+                <a href="#servizi" 
+                   class="w-full max-w-[280px] border-2 border-white/70 hover:border-green-400 font-semibold text-lg py-6 rounded-3xl flex items-center justify-center gap-3 transition-all">
+                    SCOPRI I SERVIZI
+                </a>
+            </div>
+
+            <!-- TESTO GARANZIA 12 MESI (ora con più spazio sopra il badge) -->
+            <div class="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs sm:text-sm opacity-80">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i><span>GARANZIA 12 MESI</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-clock"></i><span>RIPARAZIONI IN 24H</span></div>
+            </div>
+        </div>
+
+        <!-- BADGE LOGO ARROTONDATO MIGLIORATO (senza sovrapposizioni) -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-black/80 backdrop-blur-xl px-8 py-4 rounded-[2.5rem] border-2 border-green-400 shadow-2xl z-20">
+            <div class="w-11 h-11 bg-green-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-wrench text-3xl text-white"></i>
+            </div>
+            <div class="text-left">
+                <div class="font-bold text-green-400 text-lg tracking-tighter logo-font">ARCAIO SERVICE</div>
+                <div class="text-xs tracking-[2px] text-white/90 font-medium">DAL 2010 • PALERMO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="bg-zinc-900 py-5 border-b border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-5 grid grid-cols-3 md:grid-cols-6 gap-4 text-center text-[10px] md:text-sm font-medium opacity-70">
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-car text-green-400"></i><div>5000+ Auto</div></div>
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-certificate text-green-400"></i><div>Bosch</div></div>
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-clock text-green-400"></i><div>24h</div></div>
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-handshake text-green-400"></i><div>Felici</div></div>
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-map-marker-alt text-green-400"></i><div>Palermo</div></div>
+            <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-star text-green-400"></i><div>4.98</div></div>
+        </div>
+    </div>
+
+    <!-- SERVIZI -->
+    <section id="servizi" class="py-16 md:py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-12">
+                <div class="inline-block bg-green-500/10 text-green-400 text-xs font-bold tracking-widest px-6 py-3 rounded-3xl mb-4">I NOSTRI SERVIZI</div>
+                <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter">Cosa possiamo fare per la tua auto</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="service-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/201/800/600')] bg-cover relative">
+                        <div class="absolute top-4 right-4 bg-black/70 px-4 py-1 text-xs font-bold rounded-2xl">CLASSICO</div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-2xl font-semibold mb-1">Tagliando &amp; Manutenzione</h3>
+                        <p class="text-green-400 text-sm mb-6">Olio • Filtri • Candele</p>
+                        <p class="text-zinc-400 text-sm mb-8">90 minuti di lavoro con ricambi originali.</p>
+                        <button onclick="openWhatsApp(event)" class="w-full py-4 bg-zinc-800 hover:bg-green-500 rounded-2xl font-medium flex items-center justify-center gap-3 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i> PRENOTA
+                        </button>
+                    </div>
+                </div>
+                <div class="service-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/160/800/600')] bg-cover relative">
+                        <div class="absolute top-4 right-4 bg-black/70 px-4 py-1 text-xs font-bold rounded-2xl">URGENTE</div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-2xl font-semibold mb-1">Freni &amp; Sospensioni</h3>
+                        <p class="text-green-400 text-sm mb-6">Dischi • Pastiglie • Ammortizzatori</p>
+                        <p class="text-zinc-400 text-sm mb-8">Riparazione in giornata. Sicurezza 100%.</p>
+                        <button onclick="openWhatsApp(event)" class="w-full py-4 bg-zinc-800 hover:bg-green-500 rounded-2xl font-medium flex items-center justify-center gap-3 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i> PRENOTA
+                        </button>
+                    </div>
+                </div>
+                <div class="service-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/29/800/600')] bg-cover relative">
+                        <div class="absolute top-4 right-4 bg-black/70 px-4 py-1 text-xs font-bold rounded-2xl">HI-TECH</div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-2xl font-semibold mb-1">Diagnosi Elettronica</h3>
+                        <p class="text-green-400 text-sm mb-6">ECU • Sensori • Centraline</p>
+                        <p class="text-zinc-400 text-sm mb-8">Con strumentazione Bosch di ultima generazione.</p>
+                        <button onclick="openWhatsApp(event)" class="w-full py-4 bg-zinc-800 hover:bg-green-500 rounded-2xl font-medium flex items-center justify-center gap-3 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i> RICHIEDI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUOVA SEZIONE PREZZI (inserita senza omettere nulla) -->
+    <section id="prezzi" class="py-16 md:py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-12">
+                <div class="inline-block bg-green-500/10 text-green-400 text-xs font-bold tracking-widest px-6 py-3 rounded-3xl mb-4">PREZZI TRASPARENTI</div>
+                <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter">Prezzi chiari fin da subito</h2>
+                <p class="text-zinc-400 mt-3">Nessuna sorpresa • Preventivo immediato su WhatsApp</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Prezzo 1 -->
+                <div class="price-card bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <div class="text-green-400 text-sm font-bold mb-2">TAGLIANDO</div>
+                    <div class="text-5xl font-bold logo-font text-white mb-1">da €89</div>
+                    <div class="text-xs text-zinc-500 mb-6">Olio + filtri (auto benzina/diesel)</div>
+                    <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Olio motore</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Filtro olio</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Filtro aria</li>
+                    </ul>
+                    <button onclick="openWhatsApp(event)" class="w-full py-4 bg-green-500 hover:bg-green-600 rounded-2xl font-medium">Chiedi preventivo</button>
+                </div>
+
+                <!-- Prezzo 2 -->
+                <div class="price-card bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <div class="text-green-400 text-sm font-bold mb-2">FRENI</div>
+                    <div class="text-5xl font-bold logo-font text-white mb-1">da €129</div>
+                    <div class="text-xs text-zinc-500 mb-6">Pastiglie + dischi (asse anteriore)</div>
+                    <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Pastiglie freno</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Dischi freno</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Controllo liquido</li>
+                    </ul>
+                    <button onclick="openWhatsApp(event)" class="w-full py-4 bg-green-500 hover:bg-green-600 rounded-2xl font-medium">Chiedi preventivo</button>
+                </div>
+
+                <!-- Prezzo 3 -->
+                <div class="price-card bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <div class="text-green-400 text-sm font-bold mb-2">DIAGNOSI</div>
+                    <div class="text-5xl font-bold logo-font text-white mb-1">€49</div>
+                    <div class="text-xs text-zinc-500 mb-6">Controllo completo elettronica</div>
+                    <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Lettura errori ECU</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Sensori e centraline</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Report dettagliato</li>
+                    </ul>
+                    <button onclick="openWhatsApp(event)" class="w-full py-4 bg-green-500 hover:bg-green-600 rounded-2xl font-medium">Chiedi preventivo</button>
+                </div>
+
+                <!-- Prezzo 4 -->
+                <div class="price-card bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <div class="text-green-400 text-sm font-bold mb-2">GOMME</div>
+                    <div class="text-5xl font-bold logo-font text-white mb-1">da €79</div>
+                    <div class="text-xs text-zinc-500 mb-6">Montaggio + bilanciatura (4 gomme)</div>
+                    <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Montaggio gomme</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Bilanciatura</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Pressione e controllo</li>
+                    </ul>
+                    <button onclick="openWhatsApp(event)" class="w-full py-4 bg-green-500 hover:bg-green-600 rounded-2xl font-medium">Chiedi preventivo</button>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 text-sm text-zinc-400">
+                Tutti i prezzi sono indicativi • Preventivo gratuito e personalizzato in 30 secondi su WhatsApp
+            </div>
+        </div>
+    </section>
+
+    <!-- PERCHÉ NOI -->
+    <section id="perche-noi" class="py-16 md:py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter mb-10 leading-tight">Perché scegliere<br>ARCAIO SERVICE?</h2>
+                    <ul class="space-y-8">
+                        <li class="flex gap-6">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">🔧</div>
+                            <div>
+                                <h4 class="font-semibold text-2xl mb-1">Meccanici esperti dal 2010</h4>
+                                <p class="text-zinc-400">Team certificato con oltre 15 anni su tutte le marche.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">⚡</div>
+                            <div>
+                                <h4 class="font-semibold text-2xl mb-1">Riparazione express in 24 ore</h4>
+                                <p class="text-zinc-400">Prenotazione WhatsApp e ritiro il giorno stesso.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">🛡️</div>
+                            <div>
+                                <h4 class="font-semibold text-2xl mb-1">Garanzia scritta 12 mesi</h4>
+                                <p class="text-zinc-400">Su tutti i lavori e i ricambi originali.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/id/1016/800/900" alt="Officina ARCAIO SERVICE" class="rounded-3xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOVE SIAMO + MAPPA -->
+    <section id="dove-siamo" class="py-16 bg-black">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter">Via Tasca Lanza 24D, 90135 Palermo</h2>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 shadow-2xl">
+                <div class="map-container">
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no" src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=it&amp;q=Via%20Tasca%20Lanza%2024D,%2090135%20Palermo%20(ARCAIO%20SERVICE)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-16 md:py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter">L’officina in azione</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <img src="https://picsum.photos/id/201/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+                <img src="https://picsum.photos/id/160/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+                <img src="https://picsum.photos/id/29/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+                <img src="https://picsum.photos/id/251/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+                <img src="https://picsum.photos/id/312/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+                <img src="https://picsum.photos/id/870/600/600" class="rounded-3xl aspect-square object-cover hover:scale-105 transition" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIANZE -->
+    <section id="testimonianze" class="py-16 md:py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter">Cosa dicono i nostri clienti</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="text-green-400 text-2xl mb-6">★★★★★</div>
+                    <p class="italic">"Il miglior meccanico di Palermo. Mi hanno salvato la macchina in 3 ore!"</p>
+                    <div class="mt-10 text-xs text-green-400">- Marco R.</div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="text-green-400 text-2xl mb-6">★★★★★</div>
+                    <p class="italic">"Ho portato la mia BMW per un guasto elettrico. In 4 ore era pronta."</p>
+                    <div class="mt-10 text-xs text-green-400">- Laura Bianchi</div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="text-green-400 text-2xl mb-6">★★★★★</div>
+                    <p class="italic">"Cambio gomme perfetto. Sempre disponibili su WhatsApp."</p>
+                    <div class="mt-10 text-xs text-green-400">- Antonio Messina</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-20 bg-gradient-to-b from-black to-zinc-950">
+        <div class="max-w-2xl mx-auto text-center px-5">
+            <h2 class="text-4xl md:text-5xl font-bold logo-font tracking-tighter leading-none mb-8">
+                PRENOTA ORA E RICEVI<br>
+                <span class="text-green-400">10% DI SCONTO</span><br>
+                SUL PRIMO LAVORO
+            </h2>
+            <a onclick="openWhatsApp(event)" 
+               href="https://wa.me/393285891138?text=Ciao%20ARCAIO%20SERVICE%2C%20voglio%20prenotare%20subito%20e%20approfittare%20del%2010%25%20di%20sconto%20sul%20primo%20servizio!"
+               class="inline-flex items-center justify-center gap-5 bg-green-500 hover:bg-green-600 text-white font-black text-3xl py-8 px-16 rounded-3xl shadow-2xl transition-all active:scale-95">
+                <i class="fa-brands fa-whatsapp text-5xl"></i>
+                <div class="text-left leading-none">
+                    PRENOTA<br>
+                    <span class="text-base font-normal opacity-90">+39 328 589 1138</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-green-500 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-wrench text-white"></i>
+                    </div>
+                    <span class="logo-font text-3xl font-bold tracking-tighter text-green-400">ARCAIO SERVICE</span>
+                </div>
+                <p class="text-zinc-400">Meccanica di precisione dal 2010.<br>La tua auto merita il meglio.</p>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-lg mb-6">CONTATTI RAPIDI</h4>
+                <a onclick="openWhatsApp(event)" href="https://wa.me/393285891138" class="flex items-center gap-4 hover:text-green-400 transition mb-6">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <div>
+                        <div class="font-medium">+39 328 589 1138</div>
+                        <div class="text-xs text-emerald-400">Risposta in 30 secondi</div>
+                    </div>
+                </a>
+                <div class="flex items-center gap-4 text-zinc-400">
+                    <i class="fa-solid fa-location-dot text-3xl"></i>
+                    <div>Via Tasca Lanza 24D<br>90135 Palermo (PA)</div>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-lg mb-6">ORARI</h4>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between"><span>Lunedì - Venerdì</span><span>8:00 - 18:30</span></div>
+                    <div class="flex justify-between"><span>Sabato</span><span>8:00 - 13:00</span></div>
+                    <div class="flex justify-between text-green-400"><span>Domenica</span><span>Solo su appuntamento</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-zinc-500 mt-16">© 2026 ARCAIO SERVICE • Tutti i diritti riservati</div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a onclick="openWhatsApp(event)" 
+       href="https://wa.me/393285891138?text=Ciao%20ARCAIO%20SERVICE%20%F0%9F%9A%97%20vorrei%20prenotare%20un%20appuntamento!"
+       class="floating-whatsapp fixed bottom-6 right-6 z-[999] bg-[#25D366] hover:bg-[#20BA5C] w-16 h-16 rounded-3xl flex items-center justify-center shadow-2xl shadow-[#25D366]/60 text-white text-4xl">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function openWhatsApp(e) {
+            e.preventDefault();
+            const msg = encodeURIComponent("Ciao ARCAIO SERVICE 👋 Vorrei prenotare un appuntamento presso la vostra officina di Palermo (Via Tasca Lanza 24D). Grazie!");
+            window.open(`https://wa.me/393285891138?text=${msg}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // PARTICLE EFFECT
+        let canvas, ctx, particles = [];
+        const keys = ['🔧', '🛠️', '⚙️'];
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height * 0.7 + 100;
+                this.size = Math.random() * 26 + 18;
+                this.speedY = Math.random() * -1.8 - 0.6;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.12;
+                this.opacity = Math.random() * 0.6 + 0.3;
+                this.emoji = keys[Math.floor(Math.random() * keys.length)];
+                this.life = 280 + Math.random() * 120;
+            }
+            update() {
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                this.life--;
+                if (this.life <= 0 || this.y < -50) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.font = `${this.size}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.emoji, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            canvas = document.getElementById('particleCanvas');
+            ctx = canvas.getContext('2d');
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 22; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.onload = function() {
+            initParticles();
+            console.log('%c✅ ARCAIO SERVICE - SITO COMPLETO con badge arrotondato + sezione Prezzi caricata!', 'color:#22c55e; font-size:13px; font-family:monospace');
+        };
+    </script>
+</body>
+</html>
